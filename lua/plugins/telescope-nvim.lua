@@ -35,6 +35,10 @@ return {
             telescope.setup {
                 defaults = {
                     file_ignore_patterns = { "node_modules", ".git/", "dist/", "venv/" },
+                    layout_config = {
+                        width = 0.95,
+                        height = 0.95,
+                    },
                     mappings = {
                         -- at this point I decided to disabled them in "i"
                         -- i = {
