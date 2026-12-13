@@ -1,9 +1,11 @@
 return {
     {
         "hrsh7th/nvim-cmp",  -- Completion engine
-        tag = "v0.0.2",
+        -- no tag newer than v0.0.2, so pinned to main HEAD
+        commit = "fe29aba4117227a6df637bc41e4b4fb4e98864a0",
 
-        -- previous working version
+        -- previous working versions
+        -- tag = "v0.0.2",
         -- commit = "c27370703e798666486e3064b64d59eaf4bdc6d5",
 
         dependencies = {

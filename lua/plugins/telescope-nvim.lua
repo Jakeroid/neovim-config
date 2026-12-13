@@ -1,7 +1,9 @@
 return {
     {
         "nvim-telescope/telescope.nvim",
-        tag = "v0.2.1",
+        tag = "v0.2.2",
+        -- previous working version
+        -- tag = "v0.2.1",
         dependencies = {
             "nvim-lua/plenary.nvim",  -- Required by Telescope
             {
@@ -10,9 +12,10 @@ return {
             },
             {
                 "nvim-telescope/telescope-live-grep-args.nvim" ,
-                -- This will not install any breaking changes.
-                -- For major updates, this must be adjusted manually.
-                version = "^1.0.0",
+                -- No tag newer than v1.1.0; pinned to master HEAD for the
+                -- vim.tbl_flatten deprecation fix (nvim 0.12+).
+                -- previous: version = "^1.0.0",
+                commit = "53e9df55b3651dd7cf77e172f1e8c9a17407acca",
             },
             "debugloop/telescope-undo.nvim",
         },
