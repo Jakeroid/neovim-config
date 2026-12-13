@@ -1,6 +1,6 @@
 return {
     "Bekaboo/dropbar.nvim",
-    tag = "v14.2.1",
+    tag = "v14.3.0",
     dependencies = {
         "nvim-tree/nvim-web-devicons",
         "nvim-telescope/telescope.nvim",
