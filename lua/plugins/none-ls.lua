@@ -2,7 +2,8 @@ return {
     {
         "nvimtools/none-ls.nvim",
         -- commit = "d5953304ba8505490ce4f9f0ca9505a658e803c2",
-        commit = "3c206dfedf5f1385e9d29f85ffaec7874358592a",
+        -- commit = "3c206dfedf5f1385e9d29f85ffaec7874358592a",
+        commit = "838f6f9df491bf0d3e5afc91866a052ed5d6e680",
         dependencies = { 
             "nvim-lua/plenary.nvim",
             "nvimtools/none-ls-extras.nvim",

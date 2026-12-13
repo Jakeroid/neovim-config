@@ -2,7 +2,8 @@ return {
     -- Material Theme 
     { 
         "marko-cerovac/material.nvim", 
-        commit = "52c121551ffbf7b8f25bed3ef5878e5d6896c786",
+        -- commit = "52c121551ffbf7b8f25bed3ef5878e5d6896c786",
+        commit = "92f7366a9315cd386bc4fa4d716fde375dda210f",
         name = "material", 
         priority = 1000,
         config = function()

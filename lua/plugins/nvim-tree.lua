@@ -1,7 +1,8 @@
 return {
     "nvim-tree/nvim-tree.lua",
-    tag = "v1.15.0",
-    -- previous working version
+    tag = "v1.20.0",
+    -- previous working versions
+    -- tag = "v1.15.0",
     -- commit = "c09ff35de503a41fa62465c6b4ae72d96e7a7ce4",
     lazy = false,                      -- Load immediately at startup
     dependencies = {
