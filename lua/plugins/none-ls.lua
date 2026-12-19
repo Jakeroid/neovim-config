@@ -66,15 +66,17 @@ return {
                 end
             end
 
-            -- Python Code Actions (Built-in, doesn't need an external executable check)
-            table.insert(available_sources, null_ls.builtins.code_actions.refactoring)
-
             -- Setup none-ls using only the sources for available tools
             null_ls.setup({
                 sources = available_sources,
                 -- You might want to enable debug mode temporarily if things aren't working
                 -- debug = true,
             })
+
+            -- Formatting is manual only, there is no format on save
+            vim.keymap.set("n", "<leader>cf", function()
+                vim.lsp.buf.format({ async = true })
+            end, { desc = "Format buffer" })
         end,
     },
 }

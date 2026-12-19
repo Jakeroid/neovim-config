@@ -118,11 +118,13 @@ Neovim loads this file automatically when you open the project (before plugins i
 
 | Key | Role | Language |
 |-----|------|----------|
-| `"php-cs-fixer"` | Formatter — formats PHP files on save | PHP |
-| `"black"` | Formatter — formats Python files on save | Python |
-| `"isort"` | Formatter — sorts import statements on save | Python |
+| `"php-cs-fixer"` | Formatter — formats PHP files | PHP |
+| `"black"` | Formatter — formats Python files | Python |
+| `"isort"` | Formatter — sorts import statements | Python |
 | `"flake8"` | Linter — reports style and logic errors | Python |
 | `"mypy"` | Type checker — reports type annotation errors | Python |
 | `"pyright"` | LSP server — completion, go-to-definition, hover | Python |
 
 > Each tool is only active if its executable exists on the system. The disable list is an additional override on top of that check.
+>
+> Formatting is manual. Press `<leader>cf` to format the current buffer.

@@ -44,7 +44,7 @@ Both locations are listed in `.gitignore` so users can extend the config without
 ## Key Architecture Decisions
 
 - **Conditional LSP loading:** `phpactor` and `pyright-langserver` are only attached if the executable exists on the system.
-- **none-ls for formatting/linting:** `php-cs-fixer` (PSR12), `black` (88 chars), `isort`, `flake8`, `mypy` — all conditional on executables.
+- **none-ls for formatting/linting:** `php-cs-fixer` (PSR12), `black` (88 chars), `isort`, `flake8`, `mypy` — all conditional on executables. Formatting is manual (`<leader>cf`), not on save.
 - **Treesitter folding** is configured; native folds use `expr` method.
 - `barbecue.nvim` is present but intentionally disabled (`enabled = false`).
 
@@ -61,4 +61,5 @@ Both locations are listed in `.gitignore` so users can extend the config without
 | `<leader>p` | Paste from system clipboard |
 | `<leader>rn` | LSP rename |
 | `<leader>ca` | LSP code actions |
+| `<leader>cf` | Format buffer |
 | `<leader>?` | which-key: show buffer keymaps |
