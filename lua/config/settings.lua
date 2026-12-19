@@ -4,9 +4,9 @@
 --   vim.g.disabled_tools = { "black", "flake8" }
 --
 -- Available tools:
---   "php-cs-fixer" — PHP formatter        (formats PHP files on save)
---   "black"        — Python formatter      (formats Python files on save)
---   "isort"        — Python import sorter  (sorts import statements on save)
+--   "php-cs-fixer" — PHP formatter        (formats PHP files)
+--   "black"        — Python formatter      (formats Python files)
+--   "isort"        — Python import sorter  (sorts import statements)
 --   "flake8"       — Python linter         (reports style and logic errors)
 --   "mypy"         — Python type checker   (reports type annotation errors)
 --   "pyright"      — Python LSP server     (completion, go-to-definition, hover)
