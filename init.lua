@@ -17,10 +17,14 @@ if vim.fn.filereadable(custom_settings_path) == 1 then
 end
 
 -- Load project-local .nvim.lua before plugins so globals like
--- vim.g.disabled_tools are available when plugin configs run
+-- vim.g.disabled_tools are available when plugin configs run.
+-- Runs only if the file is trusted, see :help :trust
 local nvim_lua = vim.fn.getcwd() .. "/.nvim.lua"
 if vim.fn.filereadable(nvim_lua) == 1 then
-    dofile(nvim_lua)
+    local code = vim.secure.read(nvim_lua)
+    if code then
+        assert(loadstring(code, "@" .. nvim_lua))()
+    end
 end
 
 -- Load Plugins Manager (lazy.nvim) and setup plugins

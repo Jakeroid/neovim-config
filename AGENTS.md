@@ -30,6 +30,8 @@ Projects can disable specific tools by creating a `.nvim.lua` in the project roo
 vim.g.disabled_tools = { "flake8", "mypy", "pyright" }
 ```
 
+The file runs only if the user trusts it (`vim.secure.read()`, see `:help :trust`). Neovim asks again after each change.
+
 Disableable tools: `"php-cs-fixer"`, `"black"`, `"isort"`, `"flake8"`, `"mypy"`, `"pyright"`
 
 All tools are also guarded by `vim.fn.executable()` — if the binary isn't on `$PATH`, the tool is skipped automatically.

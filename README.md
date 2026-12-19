@@ -112,7 +112,13 @@ You can disable specific formatters, linters, or LSP servers for individual proj
 vim.g.disabled_tools = { "flake8", "mypy" }
 ```
 
-Neovim loads this file automatically when you open the project (before plugins initialise, so the settings take effect immediately).
+Neovim loads this file when you open the project, before plugins initialise. It runs only if you trust it.
+
+When Neovim finds a new or changed `.nvim.lua`, it asks what to do. To trust the file:
+
+1. Choose `view` and read the file.
+2. Run `:trust`.
+3. Restart Neovim.
 
 **Available tools:**
 
