@@ -2,9 +2,9 @@
 
 This Neovim setup uses `lazy.nvim` for plugin management. It's configured for modern development with features like:
 
-*   **Appearance:** `material.nvim` theme, `lualine` statusline, `barbecue` code context.
+*   **Appearance:** `material.nvim` theme, `lualine` statusline, `dropbar` code context.
 *   **Navigation/Finding:** `nvim-tree` file explorer, `telescope` fuzzy finder.
-*   **Editing:** `autopairs`, `treesitter` for syntax, `which-key` hints.
+*   **Editing:** `treesitter` for syntax, `which-key` hints.
 *   **Code Intelligence (PHP/Python focused):**
     *   Uses `nvim-lspconfig` for LSP features (diagnostics, go-to-definition).
     *   Uses `none-ls` for formatting (`php-cs-fixer`, `black`, `isort`) and linting (`mypy`, `flake8`).
@@ -14,7 +14,7 @@ This Neovim setup uses `lazy.nvim` for plugin management. It's configured for mo
 ## Installation
 
 1.  **Prerequisites:**
-    *   [Neovim](https://github.com/neovim/neovim/wiki/Installing-Neovim) (version 0.11 or later recommended).
+    *   [Neovim](https://github.com/neovim/neovim/wiki/Installing-Neovim) (version 0.13 or later).
     *   [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
     *   (Optional but Recommended) A [Nerd Font](https://www.nerdfonts.com/) installed and configured in your terminal for icons.
     *   (Optional) External tools for enhanced features (e.g., `phpactor`, `pyright-langserver`, `php-cs-fixer`, `black`, `isort`, `mypy`, `flake8`). The configuration will work without them but provide fewer features.

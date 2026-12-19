@@ -14,6 +14,16 @@ return {
             local cmp_lsp_ok, cmp_nvim_lsp = pcall(require, "cmp_nvim_lsp")
             local capabilities = cmp_lsp_ok and cmp_nvim_lsp.default_capabilities() or {}
 
+            -- Go to another diagnostic and show its details in float
+            local function jump_diagnostic(count)
+                vim.diagnostic.jump({
+                    count = count,
+                    on_jump = function(_, bufnr)
+                        vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+                    end,
+                })
+            end
+
             -- Define a common on_attach function to avoid repetition
             local function common_on_attach(client, bufnr)
                 -- Standard LSP keymaps (add more as needed)
@@ -28,15 +38,14 @@ return {
                 vim.keymap.set('n', '<leader>wl', function()
                     print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
                 end, opts)
-                vim.keymap.set('n', '<leader>D', vim.lsp.buf.type_definition, opts)
                 vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename, opts)
                 vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action, opts)
                 vim.keymap.set('n', 'gr', vim.lsp.buf.references, opts)
                 -- vim.keymap.set('n', '<leader>f', function() vim.lsp.buf.format { async = true } end, opts) -- Formatting handled differently below or by none-ls
 
                 -- Diagnostic keymaps
-                vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, opts) -- Go to previous diagnostic
-                vim.keymap.set('n', ']d', vim.diagnostic.goto_next, opts) -- Go to next diagnostic
+                vim.keymap.set('n', '[d', function() jump_diagnostic(-1) end, opts) -- Go to previous diagnostic
+                vim.keymap.set('n', ']d', function() jump_diagnostic(1) end, opts) -- Go to next diagnostic
                 vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, opts) -- Show diagnostic details in float
                 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, opts) -- Add diagnostics to location list
             end
@@ -97,7 +106,7 @@ return {
                     }
                 })
                 vim.lsp.enable("pyright")
-            else
+            elseif not vim.tbl_contains(disabled_py, "pyright") then
                 -- Notify user if pyright-langserver is missing
                 vim.notify("LSP: 'pyright-langserver' executable not found. Python LSP support disabled.", vim.log.levels.WARN)
             end
