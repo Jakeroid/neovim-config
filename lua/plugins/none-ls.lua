@@ -37,7 +37,9 @@ return {
             }))
 
             -- Python Formatter: isort
-            add_source("isort", null_ls.builtins.formatting.isort)
+            add_source("isort", null_ls.builtins.formatting.isort.with({
+                extra_args = { "--profile", "black" },
+            }))
 
             -- Python Diagnostics: mypy (uses pcall to prefer none-ls-extras over builtin)
             if vim.fn.executable("mypy") == 1 and not vim.tbl_contains(disabled, "mypy") then
