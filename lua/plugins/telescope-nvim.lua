@@ -1,8 +1,11 @@
 return {
     {
         "nvim-telescope/telescope.nvim",
-        tag = "v0.2.2",
-        -- previous working version
+        -- No tag newer than v0.2.2; pinned to master HEAD for the
+        -- preview fix (file names were run through the shell).
+        commit = "1e1bab730218eaf97fce743be3f56e51075928ac",
+        -- previous working versions
+        -- tag = "v0.2.2",
         -- tag = "v0.2.1",
         dependencies = {
             "nvim-lua/plenary.nvim",  -- Required by Telescope
